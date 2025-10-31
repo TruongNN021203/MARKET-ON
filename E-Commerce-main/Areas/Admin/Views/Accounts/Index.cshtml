@@ -1,0 +1,21 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Monthly Account Statistics</h2>
+
+
+<h2>Monthly Account Statistics</h2>
+
+@foreach (var monthStats in (Dictionary<int, Dictionary<int, int>>)ViewData["StatsByMonth"])
+{
+    <h3>Month @monthStats.Key:</h3>
+    <ul>
+        @foreach (var statusStats in monthStats.Value)
+        {
+            <li>Account status @statusStats.Key: @statusStats.Value accounts</li>
+        }
+    </ul>
+}
